@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/api.dart';
 import '../core/storage.dart';
 
 class BootScreen extends StatefulWidget {
@@ -27,15 +28,42 @@ class _BootScreenState extends State<BootScreen> {
     if (!mounted) return;
 
     final loggedIn = token != null && token.trim().isNotEmpty;
-    final target = loggedIn ? '/dashboard' : widget.initialRoute;
+    if (!loggedIn) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        widget.initialRoute,
+        (_) => false,
+      );
+      return;
+    }
 
-    Navigator.pushNamedAndRemoveUntil(context, target, (_) => false);
+    try {
+      await Api.getJson("/auth/me", withAuth: true);
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(context, "/dashboard", (_) => false);
+    } on ApiException catch (e) {
+      if (e.statusCode == 401 || e.statusCode == 403) {
+        await Storage.clearToken();
+        if (!mounted) return;
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          "/login",
+          (_) => false,
+          arguments: e.message,
+        );
+        return;
+      }
+
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(context, "/dashboard", (_) => false);
+    } catch (_) {
+      if (!mounted) return;
+      Navigator.pushNamedAndRemoveUntil(context, "/dashboard", (_) => false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: CircularProgressIndicator()),
-    );
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }

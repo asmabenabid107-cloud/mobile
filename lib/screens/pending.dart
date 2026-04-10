@@ -31,7 +31,10 @@ class PendingScreen extends StatelessWidget {
             const Spacer(),
             FilledButton(
               onPressed: () {
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginScreen()));
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                );
               },
               child: const Text("Retour login"),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/api.dart';
+import '../widgets/global_theme_toggle.dart';
 import '../core/storage.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -23,7 +24,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_readArgOnce) return;
+    if (_readArgOnce) {
+      return;
+    }
     _readArgOnce = true;
 
     final arg = ModalRoute.of(context)?.settings.arguments;
@@ -45,7 +48,9 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => err = "");
 
     final ok = _formKey.currentState?.validate() ?? false;
-    if (!ok) return;
+    if (!ok) {
+      return;
+    }
 
     setState(() => loading = true);
     try {
@@ -62,17 +67,17 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       await Storage.setToken(token);
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
 
       Navigator.pushNamedAndRemoveUntil(context, "/dashboard", (_) => false);
     } on ApiException catch (e) {
-      if (e.statusCode == 403) {
-        setState(() => err = "Compte en attente de confirmation admin.");
-      } else {
-        setState(() => err = e.message);
-      }
+      setState(() => err = e.message);
     } finally {
-      if (mounted) setState(() => loading = false);
+      if (mounted) {
+        setState(() => loading = false);
+      }
     }
   }
 
@@ -80,10 +85,17 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final maxW = w > 520 ? 520.0 : w;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headerText = isDark ? Colors.white : const Color(0xFF1B1D27);
+    final headerMuted = isDark ? Colors.white : const Color(0xFF5B6478);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Connexion Livreur", style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          "Connexion Livreur",
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: const [ThemeIconButton()],
       ),
       body: SafeArea(
         child: Align(
@@ -99,23 +111,49 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0x24FFFFFF)),
-                      gradient: const LinearGradient(
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0x24FFFFFF)
+                            : const Color(0xFFE3E8F3),
+                      ),
+                      gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF0B1430), Color(0xFF070B14)],
+                        colors: isDark
+                            ? const [Color(0xFF0B1430), Color(0xFF070B14)]
+                            : const [Colors.white, Color(0xFFF8FAFF)],
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: isDark
+                              ? const Color(0x14000000)
+                              : const Color(0x120D1530),
+                          blurRadius: 18,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
                     ),
-                    child: const Column(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Se connecter", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
-                        SizedBox(height: 8),
+                        Text(
+                          "Se connecter",
+                          style: TextStyle(
+                            color: headerText,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
                         Opacity(
-                          opacity: 0.78,
+                          opacity: 0.9,
                           child: Text(
                             "Connecte-toi après validation admin (email envoyé).",
-                            style: TextStyle(height: 1.5, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              color: headerMuted,
+                              height: 1.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
@@ -131,7 +169,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         border: Border.all(color: const Color(0x662D5BFF)),
                         color: const Color(0x142D5BFF),
                       ),
-                      child: Text(info, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.5)),
+                      child: Text(
+                        info,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          height: 1.5,
+                        ),
+                      ),
                     ),
                   if (info.isNotEmpty) const SizedBox(height: 12),
 
@@ -154,7 +198,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               validator: (v) {
                                 final s = (v ?? "").trim();
-                                if (!s.contains("@") || !s.contains(".")) return "Email invalide";
+                                if (!s.contains("@") || !s.contains(".")) {
+                                  return "Email invalide";
+                                }
                                 return null;
                               },
                             ),
@@ -165,17 +211,28 @@ class _LoginScreenState extends State<LoginScreen> {
                               enabled: !loading,
                               obscureText: !showPassword,
                               textInputAction: TextInputAction.done,
-                              onFieldSubmitted: (_) => loading ? null : submit(),
+                              onFieldSubmitted: (_) =>
+                                  loading ? null : submit(),
                               decoration: InputDecoration(
                                 labelText: "Mot de passe",
                                 prefixIcon: const Icon(Icons.lock_outline),
                                 suffixIcon: IconButton(
-                                  onPressed: loading ? null : () => setState(() => showPassword = !showPassword),
-                                  icon: Icon(showPassword ? Icons.visibility_off : Icons.visibility),
+                                  onPressed: loading
+                                      ? null
+                                      : () => setState(
+                                          () => showPassword = !showPassword,
+                                        ),
+                                  icon: Icon(
+                                    showPassword
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
                                 ),
                               ),
                               validator: (v) {
-                                if ((v ?? "").length < 6) return "Minimum 6 caractères";
+                                if ((v ?? "").length < 6) {
+                                  return "Minimum 6 caractères";
+                                }
                                 return null;
                               },
                             ),
@@ -186,7 +243,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: TextButton(
                                 onPressed: loading
                                     ? null
-                                    : () => Navigator.pushNamed(context, "/forgot-password"),
+                                    : () => Navigator.pushNamed(
+                                        context,
+                                        "/forgot-password",
+                                      ),
                                 child: const Text("Mot de passe oublié ?"),
                               ),
                             ),
@@ -197,10 +257,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0x80FF5F5F)),
+                                  border: Border.all(
+                                    color: const Color(0x80FF5F5F),
+                                  ),
                                   color: const Color(0x14FF5F5F),
                                 ),
-                                child: Text(err, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                child: Text(
+                                  err,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
 
                             const SizedBox(height: 14),
@@ -216,10 +283,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                       const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
                                       ),
                                     if (loading) const SizedBox(width: 12),
-                                    Text(loading ? "Connexion..." : "Se connecter"),
+                                    Text(
+                                      loading ? "Connexion..." : "Se connecter",
+                                    ),
                                   ],
                                 ),
                               ),
@@ -230,7 +301,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             OutlinedButton(
                               onPressed: loading
                                   ? null
-                                  : () => Navigator.pushReplacementNamed(context, "/register"),
+                                  : () => Navigator.pushReplacementNamed(
+                                      context,
+                                      "/register",
+                                    ),
                               child: const Text("Créer un compte"),
                             ),
                           ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/api.dart';
+import '../widgets/global_theme_toggle.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -75,7 +76,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Nouveau mot de passe", style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          "Nouveau mot de passe",
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: const [ThemeIconButton()],
       ),
       body: SafeArea(
         child: Align(
@@ -101,13 +106,24 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Définir un nouveau mot de passe", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                        Text(
+                          "Définir un nouveau mot de passe",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                         SizedBox(height: 8),
                         Opacity(
                           opacity: 0.78,
                           child: Text(
                             "Minimum 6 caractères.",
-                            style: TextStyle(height: 1.5, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              color: Colors.white,
+                              height: 1.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
@@ -132,12 +148,19 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 labelText: "Nouveau mot de passe",
                                 prefixIcon: const Icon(Icons.lock_outline),
                                 suffixIcon: IconButton(
-                                  onPressed: loading ? null : () => setState(() => show = !show),
-                                  icon: Icon(show ? Icons.visibility_off : Icons.visibility),
+                                  onPressed: loading
+                                      ? null
+                                      : () => setState(() => show = !show),
+                                  icon: Icon(
+                                    show
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
                                 ),
                               ),
                               validator: (v) {
-                                if ((v ?? "").length < 6) return "Minimum 6 caractères";
+                                if ((v ?? "").length < 6)
+                                  return "Minimum 6 caractères";
                                 return null;
                               },
                             ),
@@ -148,13 +171,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               enabled: !loading,
                               obscureText: !show,
                               textInputAction: TextInputAction.done,
-                              onFieldSubmitted: (_) => loading ? null : submit(),
+                              onFieldSubmitted: (_) =>
+                                  loading ? null : submit(),
                               decoration: const InputDecoration(
                                 labelText: "Confirmer mot de passe",
                                 prefixIcon: Icon(Icons.lock_reset_outlined),
                               ),
                               validator: (v) {
-                                if ((v ?? "") != p1.text) return "Les mots de passe ne correspondent pas";
+                                if ((v ?? "") != p1.text)
+                                  return "Les mots de passe ne correspondent pas";
                                 return null;
                               },
                             ),
@@ -165,10 +190,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0x80FF5F5F)),
+                                  border: Border.all(
+                                    color: const Color(0x80FF5F5F),
+                                  ),
                                   color: const Color(0x14FF5F5F),
                                 ),
-                                child: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                child: Text(
+                                  msg,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
                             if (msg.isNotEmpty) const SizedBox(height: 12),
 
@@ -183,10 +215,16 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                       const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
                                       ),
                                     if (loading) const SizedBox(width: 12),
-                                    Text(loading ? "Enregistrement..." : "Enregistrer"),
+                                    Text(
+                                      loading
+                                          ? "Enregistrement..."
+                                          : "Enregistrer",
+                                    ),
                                   ],
                                 ),
                               ),
@@ -205,3 +243,4 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     );
   }
 }
+

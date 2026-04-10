@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/api.dart';
+import '../widgets/global_theme_toggle.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -55,7 +56,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String _fmtLocal(String local) {
     if (local.isEmpty) return "";
     if (local.length <= 2) return local;
-    if (local.length <= 5) return "${local.substring(0, 2)} ${local.substring(2)}";
+    if (local.length <= 5)
+      return "${local.substring(0, 2)} ${local.substring(2)}";
     final a = local.substring(0, 2);
     final b = local.substring(2, 5);
     final c = local.substring(5);
@@ -119,7 +121,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Inscription Livreur", style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          "Inscription Livreur",
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: const [ThemeIconButton()],
       ),
       body: SafeArea(
         child: Align(
@@ -146,13 +152,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Créer un compte", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                        Text(
+                          "Créer un compte",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                         SizedBox(height: 8),
                         Opacity(
                           opacity: 0.78,
                           child: Text(
                             "Le compte doit être approuvé par l’admin avant accès au dashboard.",
-                            style: TextStyle(height: 1.5, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              color: Colors.white,
+                              height: 1.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
@@ -196,7 +213,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                               validator: (v) {
                                 final s = (v ?? "").trim();
-                                if (!s.contains("@") || !s.contains(".")) return "Email invalide";
+                                if (!s.contains("@") || !s.contains("."))
+                                  return "Email invalide";
                                 return null;
                               },
                             ),
@@ -214,7 +232,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                               validator: (v) {
                                 final s = (v ?? "").trim();
-                                if (!_validPhone(s)) return "Téléphone invalide (+216 + 8 chiffres)";
+                                if (!_validPhone(s))
+                                  return "Téléphone invalide (+216 + 8 chiffres)";
                                 return null;
                               },
                             ),
@@ -225,18 +244,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               enabled: !loading,
                               obscureText: !showPassword,
                               textInputAction: TextInputAction.done,
-                              onFieldSubmitted: (_) => loading ? null : submit(),
+                              onFieldSubmitted: (_) =>
+                                  loading ? null : submit(),
                               decoration: InputDecoration(
                                 labelText: "Mot de passe",
                                 hintText: "Minimum 6 caractères",
                                 prefixIcon: const Icon(Icons.lock_outline),
                                 suffixIcon: IconButton(
-                                  onPressed: loading ? null : () => setState(() => showPassword = !showPassword),
-                                  icon: Icon(showPassword ? Icons.visibility_off : Icons.visibility),
+                                  onPressed: loading
+                                      ? null
+                                      : () => setState(
+                                          () => showPassword = !showPassword,
+                                        ),
+                                  icon: Icon(
+                                    showPassword
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
                                 ),
                               ),
                               validator: (v) {
-                                if ((v ?? "").length < 6) return "Minimum 6 caractères";
+                                if ((v ?? "").length < 6)
+                                  return "Minimum 6 caractères";
                                 return null;
                               },
                             ),
@@ -248,10 +277,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0x80FF5F5F)),
+                                  border: Border.all(
+                                    color: const Color(0x80FF5F5F),
+                                  ),
                                   color: const Color(0x14FF5F5F),
                                 ),
-                                child: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                child: Text(
+                                  msg,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
 
                             if (msg.isNotEmpty) const SizedBox(height: 12),
@@ -267,10 +303,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
                                       ),
                                     if (loading) const SizedBox(width: 12),
-                                    Text(loading ? "Création..." : "Créer compte"),
+                                    Text(
+                                      loading ? "Création..." : "Créer compte",
+                                    ),
                                   ],
                                 ),
                               ),
@@ -279,7 +319,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             const SizedBox(height: 10),
 
                             OutlinedButton(
-                              onPressed: loading ? null : () => Navigator.pushReplacementNamed(context, "/login"),
+                              onPressed: loading
+                                  ? null
+                                  : () => Navigator.pushReplacementNamed(
+                                      context,
+                                      "/login",
+                                    ),
                               child: const Text("J’ai déjà un compte"),
                             ),
                           ],
@@ -295,7 +340,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: Text(
                       "Après validation admin, un email sera envoyé puis connexion possible.",
                       textAlign: TextAlign.center,
-                      style: TextStyle(height: 1.5, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        height: 1.5,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -307,3 +355,4 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 }
+

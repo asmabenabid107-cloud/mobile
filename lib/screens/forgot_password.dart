@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/api.dart';
+import '../widgets/global_theme_toggle.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -55,7 +56,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Mot de passe oublié", style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          "Mot de passe oublié",
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: const [ThemeIconButton()],
       ),
       body: SafeArea(
         child: Align(
@@ -81,13 +86,24 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Recevoir un code OTP", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                        Text(
+                          "Recevoir un code OTP",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                         SizedBox(height: 8),
                         Opacity(
                           opacity: 0.78,
                           child: Text(
                             "Un code sera envoyé sur ton email.",
-                            style: TextStyle(height: 1.5, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              color: Colors.white,
+                              height: 1.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
@@ -108,14 +124,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               enabled: !loading,
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.done,
-                              onFieldSubmitted: (_) => loading ? null : submit(),
+                              onFieldSubmitted: (_) =>
+                                  loading ? null : submit(),
                               decoration: const InputDecoration(
                                 labelText: "Email",
                                 prefixIcon: Icon(Icons.alternate_email),
                               ),
                               validator: (v) {
                                 final s = (v ?? "").trim();
-                                if (!s.contains("@") || !s.contains(".")) return "Email invalide";
+                                if (!s.contains("@") || !s.contains("."))
+                                  return "Email invalide";
                                 return null;
                               },
                             ),
@@ -126,10 +144,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0x80FF5F5F)),
+                                  border: Border.all(
+                                    color: const Color(0x80FF5F5F),
+                                  ),
                                   color: const Color(0x14FF5F5F),
                                 ),
-                                child: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                child: Text(
+                                  msg,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
                             if (msg.isNotEmpty) const SizedBox(height: 12),
 
@@ -144,10 +169,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                       const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
                                       ),
                                     if (loading) const SizedBox(width: 12),
-                                    Text(loading ? "Envoi..." : "Envoyer le code"),
+                                    Text(
+                                      loading ? "Envoi..." : "Envoyer le code",
+                                    ),
                                   ],
                                 ),
                               ),
@@ -166,3 +195,4 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 }
+

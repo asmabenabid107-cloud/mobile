@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/api.dart';
+import '../widgets/global_theme_toggle.dart';
 
 class VerifyOtpScreen extends StatefulWidget {
   const VerifyOtpScreen({super.key});
@@ -70,7 +71,11 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Vérifier OTP", style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text(
+          "Vérifier OTP",
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: const [ThemeIconButton()],
       ),
       body: SafeArea(
         child: Align(
@@ -96,13 +101,24 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text("Entre le code reçu", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                        const Text(
+                          "Entre le code reçu",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                         const SizedBox(height: 8),
                         Opacity(
                           opacity: 0.78,
                           child: Text(
                             email.isEmpty ? "Email: —" : "Email: $email",
-                            style: const TextStyle(height: 1.5, fontWeight: FontWeight.w600),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              height: 1.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
@@ -123,14 +139,16 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                               enabled: !loading,
                               keyboardType: TextInputType.number,
                               textInputAction: TextInputAction.done,
-                              onFieldSubmitted: (_) => loading ? null : submit(),
+                              onFieldSubmitted: (_) =>
+                                  loading ? null : submit(),
                               decoration: const InputDecoration(
                                 labelText: "Code OTP (6 chiffres)",
                                 prefixIcon: Icon(Icons.verified_outlined),
                               ),
                               validator: (v) {
                                 final s = (v ?? "").trim();
-                                if (s.length != 6) return "Le code doit contenir 6 chiffres";
+                                if (s.length != 6)
+                                  return "Le code doit contenir 6 chiffres";
                                 return null;
                               },
                             ),
@@ -141,10 +159,17 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0x80FF5F5F)),
+                                  border: Border.all(
+                                    color: const Color(0x80FF5F5F),
+                                  ),
                                   color: const Color(0x14FF5F5F),
                                 ),
-                                child: Text(msg, style: const TextStyle(fontWeight: FontWeight.w700)),
+                                child: Text(
+                                  msg,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
                             if (msg.isNotEmpty) const SizedBox(height: 12),
 
@@ -159,10 +184,14 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                                       const SizedBox(
                                         width: 18,
                                         height: 18,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
                                       ),
                                     if (loading) const SizedBox(width: 12),
-                                    Text(loading ? "Vérification..." : "Vérifier"),
+                                    Text(
+                                      loading ? "Vérification..." : "Vérifier",
+                                    ),
                                   ],
                                 ),
                               ),
@@ -181,3 +210,4 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     );
   }
 }
+

@@ -1,31 +1,63 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static ThemeData dark() {
-    const bg = Color(0xFF070B14);
-    const panel = Color(0xFF0D1526);
-    const text = Color(0xFFE8EEFC);
-    const accent = Color(0xFF2D5BFF);
-    const accentSoft = Color(0xFF7AA2FF);
+  static ThemeData light() {
+    return _buildTheme(
+      brightness: Brightness.light,
+      seed: const Color(0xFF8256F6),
+      scaffoldBg: Colors.white,
+      panel: Colors.white,
+      text: const Color(0xFF1B1D27),
+      muted: const Color(0xFF8C90A3),
+      inputBg: const Color(0xFFF7F8FC),
+      divider: const Color(0xFFE1E6F0),
+      appBarBg: Colors.white,
+    );
+  }
 
-    final scheme = ColorScheme.fromSeed(
-      seedColor: accentSoft,
+  static ThemeData dark() {
+    return _buildTheme(
       brightness: Brightness.dark,
+      seed: const Color(0xFF8B5CF6),
+      scaffoldBg: const Color(0xFF0B1120),
+      panel: const Color(0xFF131C2F),
+      text: const Color(0xFFF2F4FB),
+      muted: const Color(0xFFA7B0C8),
+      inputBg: const Color(0xFF1A2438),
+      divider: const Color(0xFF273149),
+      appBarBg: const Color(0xFF0B1120),
+    );
+  }
+
+  static ThemeData _buildTheme({
+    required Brightness brightness,
+    required Color seed,
+    required Color scaffoldBg,
+    required Color panel,
+    required Color text,
+    required Color muted,
+    required Color inputBg,
+    required Color divider,
+    required Color appBarBg,
+  }) {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: seed,
+      brightness: brightness,
     );
 
-    OutlineInputBorder _border(Color c) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: c, width: 1),
-        );
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: color, width: 1),
+    );
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: bg,
-
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xEE070B14),
+      scaffoldBackgroundColor: scaffoldBg,
+      dividerColor: divider,
+      appBarTheme: AppBarTheme(
+        backgroundColor: appBarBg,
         foregroundColor: text,
         elevation: 0,
         centerTitle: false,
@@ -35,61 +67,76 @@ class AppTheme {
           fontWeight: FontWeight.w900,
         ),
       ),
-
       cardTheme: CardThemeData(
         color: panel,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: Color(0x1FFFFFFF)),
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: divider),
         ),
       ),
-
-      textTheme: const TextTheme(
+      dialogTheme: DialogThemeData(
+        backgroundColor: panel,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: panel,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+      ),
+      textTheme: TextTheme(
         titleLarge: TextStyle(color: text, fontWeight: FontWeight.w900),
         titleMedium: TextStyle(color: text, fontWeight: FontWeight.w900),
         bodyLarge: TextStyle(color: text),
         bodyMedium: TextStyle(color: text),
         labelLarge: TextStyle(color: text, fontWeight: FontWeight.w800),
+        bodySmall: TextStyle(color: muted),
       ),
-
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0x14FFFFFF),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        labelStyle: const TextStyle(color: Color(0xB3E8EEFC), fontWeight: FontWeight.w700),
-        hintStyle: const TextStyle(color: Color(0x80E8EEFC)),
-        border: _border(const Color(0x24FFFFFF)),
-        enabledBorder: _border(const Color(0x24FFFFFF)),
-        focusedBorder: _border(const Color(0x807AA2FF)),
-        errorBorder: _border(const Color(0x80FF5F5F)),
-        focusedErrorBorder: _border(const Color(0xB0FF5F5F)),
+        fillColor: inputBg,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
+        labelStyle: TextStyle(color: muted, fontWeight: FontWeight.w700),
+        hintStyle: TextStyle(color: muted.withValues(alpha: 0.72)),
+        border: border(divider),
+        enabledBorder: border(divider),
+        focusedBorder: border(seed.withValues(alpha: 0.7)),
+        errorBorder: border(const Color(0xCCFF6D6D)),
+        focusedErrorBorder: border(const Color(0xFFFF6D6D)),
       ),
-
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: accent,
+          backgroundColor: seed,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: const TextStyle(fontWeight: FontWeight.w900),
         ),
       ),
-
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: text,
-          side: const BorderSide(color: Color(0x24FFFFFF)),
+          side: BorderSide(color: divider),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
-
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: accentSoft,
+          foregroundColor: seed,
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
